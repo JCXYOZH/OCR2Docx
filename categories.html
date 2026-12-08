@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="纸间分类管理：按课程、主题、项目或自定义类型整理笔记分类。">
+  <title>分类管理 · 纸间</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/categories.css">
+</head>
+<body data-page="categories">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav-brand" href="index.html" aria-label="纸间首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 3.5h11.5L26 10v18.5H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M19.5 3.5V10H26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 16h9M12 20.5h9M12 25h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+          <circle cx="12.2" cy="10.8" r="2.3" fill="#b23a2e"/>
+        </svg>
+        <span class="brand-name">纸间</span>
+        <span class="brand-tag">NOTE</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a class="nav-link" data-nav="home" href="index.html">首页</a>
+        <a class="nav-link" data-nav="convert" href="convert.html">转换工作台</a>
+        <a class="nav-link" data-nav="library" href="library.html">文档库</a>
+        <a class="nav-link" data-nav="categories" href="categories.html">分类管理</a>
+        <a class="nav-link" data-nav="guide" href="guide.html">使用指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="convert.html">新建文档</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">CATEGORIES</p>
+          <h1 class="page-title">分类管理</h1>
+          <p class="page-sub">用课程、主题、项目三类归档，让每一篇笔记都有明确的位置。</p>
+        </div>
+      </div>
+
+      <div class="cat-layout">
+        <section class="card cat-form-card">
+          <h2>新建分类</h2>
+          <p class="form-sub">分类名称会显示在文档库与 Word 导出页眉中。</p>
+          <form class="cat-form" id="catForm" novalidate>
+            <div class="field">
+              <label class="label" for="catName">分类名称 <span class="req">*</span></label>
+              <input class="input" id="catName" maxlength="12" placeholder="例如：线性代数" autocomplete="off">
+              <p class="hint">2–12 个字符，不能与已有分类重名</p>
+            </div>
+            <div class="field">
+              <label class="label" for="catType">分类类型 <span class="req">*</span></label>
+              <select class="select" id="catType">
+                <option value="course">课程</option>
+                <option value="topic">主题</option>
+                <option value="project">项目</option>
+                <option value="custom">自定义</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">添加分类</button>
+          </form>
+          <div class="cat-tip">
+            提示：有文档的分类不能直接删除。请先在文档库中把文档改到其他分类，或删除对应文档。
+          </div>
+        </section>
+
+        <section class="card cat-list-card">
+          <div class="cat-list-head">
+            <h2>全部分类</h2>
+            <span id="catCount">0 个分类</span>
+          </div>
+          <div class="cat-table" id="catTable"></div>
+          <div class="cat-empty" id="catEmpty" hidden>还没有分类，先在左侧新建一个吧。</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> 纸间 · Web 前端开发课程作品</span>
+      <span>原生 HTML / CSS / JavaScript · 无第三方插件</span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>

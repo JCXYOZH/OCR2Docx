@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="纸间文档详情：查看整理后的笔记内容，编辑、导出 Word，或使用本地模型智能归类。">
+  <title>文档详情 · 纸间</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body data-page="library">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav-brand" href="index.html" aria-label="纸间首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 3.5h11.5L26 10v18.5H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M19.5 3.5V10H26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 16h9M12 20.5h9M12 25h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+          <circle cx="12.2" cy="10.8" r="2.3" fill="#b23a2e"/>
+        </svg>
+        <span class="brand-name">纸间</span>
+        <span class="brand-tag">NOTE</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a class="nav-link" data-nav="home" href="index.html">首页</a>
+        <a class="nav-link" data-nav="convert" href="convert.html">转换工作台</a>
+        <a class="nav-link" data-nav="library" href="library.html">文档库</a>
+        <a class="nav-link" data-nav="categories" href="categories.html">分类管理</a>
+        <a class="nav-link" data-nav="guide" href="guide.html">使用指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="convert.html">新建文档</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="library.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回文档库
+      </a>
+
+      <div id="docWrap">
+        <div class="detail-head">
+          <div class="detail-badges" id="docBadges"></div>
+          <h1 class="detail-title" id="docTitle"></h1>
+          <div class="detail-meta" id="docMeta"></div>
+          <div class="detail-tags" id="docTags"></div>
+        </div>
+
+        <div class="detail-layout">
+          <article class="detail-content">
+            <div class="summary-box" id="docSummary" hidden>
+              <b>内容摘要</b>
+              <span id="docSummaryText"></span>
+            </div>
+            <div id="docContent"></div>
+          </article>
+
+          <aside class="detail-side">
+            <div class="side-card">
+              <h3>操作</h3>
+              <a class="btn btn-primary btn-block" id="btnEdit" href="#">编辑文档</a>
+              <button class="btn btn-ghost btn-block" id="btnExport" type="button">导出 Word</button>
+              <button class="btn btn-ghost btn-block" id="btnAi" type="button">智能归类</button>
+              <button class="btn btn-ghost btn-block" id="btnCopy" type="button">复制全文</button>
+              <button class="btn btn-danger-ghost btn-block" id="btnDelete" type="button">删除文档</button>
+            </div>
+
+            <div class="side-card">
+              <h3>文档信息</h3>
+              <div class="info-row"><span>分类</span><b id="infoCategory">—</b></div>
+              <div class="info-row"><span>来源</span><b id="infoSource">—</b></div>
+              <div class="info-row"><span>页数</span><b id="infoPages">—</b></div>
+              <div class="info-row"><span>字数</span><b id="infoWords">—</b></div>
+              <div class="info-row"><span>创建时间</span><b id="infoCreated">—</b></div>
+              <div class="info-row"><span>更新时间</span><b id="infoUpdated">—</b></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="empty" id="emptyState" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <h3>没有找到这篇文档</h3>
+        <p>文档可能已被删除，或链接参数有误。</p>
+        <a class="btn btn-primary" href="library.html">返回文档库</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> 纸间 · Web 前端开发课程作品</span>
+      <span>原生 HTML / CSS / JavaScript · 无第三方插件</span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/docx.js"></script>
+  <script src="js/llm.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

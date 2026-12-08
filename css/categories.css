@@ -1,0 +1,113 @@
+/* =========================================================
+   categories.css — 分类管理
+   ========================================================= */
+
+.cat-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.cat-form-card { padding: 22px; }
+
+.cat-form-card h2 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.cat-form-card .form-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+.cat-form { display: flex; flex-direction: column; gap: 12px; }
+
+.cat-form .btn { margin-top: 4px; }
+
+.cat-tip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.cat-list-card { overflow: hidden; }
+
+.cat-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 19px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cat-list-head h2 { font-size: 16px; }
+.cat-list-head span { font-size: 11.5px; color: var(--muted); }
+
+.cat-table { padding: 0 22px 10px; }
+
+.cat-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 74px 62px 88px auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.cat-row:last-child { border-bottom: none; }
+
+.cat-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+.cat-name {
+  font-weight: 600;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-count { font-size: 12px; color: var(--muted); }
+.cat-date { font-size: 11.5px; color: var(--muted); }
+
+/* 类型徽标与文档数在各自列内居中 */
+.cat-row .badge,
+.cat-row .cat-count { justify-self: center; }
+
+.cat-actions { display: flex; gap: 2px; justify-content: flex-end; }
+
+.cat-edit-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cat-edit-row .input { width: auto; flex: 1; min-width: 120px; height: 36px; padding: 6px 10px; }
+.cat-edit-row .select { width: 110px; height: 36px; padding: 6px 30px 6px 10px; }
+
+.cat-empty { padding: 42px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 980px) {
+  .cat-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .cat-table { padding: 0 16px 8px; }
+  .cat-list-head { padding: 16px; }
+  .cat-row {
+    grid-template-columns: 10px minmax(0, 1fr) 58px 42px auto;
+    gap: 7px;
+  }
+  .cat-row .cat-date { display: none; }
+  .cat-row .badge { font-size: 10.5px; padding: 2px 6px; }
+  .cat-row .cat-count { font-size: 11px; }
+  .cat-actions .icon-btn { width: 28px; height: 28px; }
+}

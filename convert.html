@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="纸间转换工作台：上传图片、PDF 或扫描件，识别文字、在线校对，并保存为可编辑的 Word 文档。">
+  <title>转换工作台 · 纸间</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/convert.css">
+</head>
+<body data-page="convert">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav-brand" href="index.html" aria-label="纸间首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 3.5h11.5L26 10v18.5H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M19.5 3.5V10H26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 16h9M12 20.5h9M12 25h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+          <circle cx="12.2" cy="10.8" r="2.3" fill="#b23a2e"/>
+        </svg>
+        <span class="brand-name">纸间</span>
+        <span class="brand-tag">NOTE</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a class="nav-link" data-nav="home" href="index.html">首页</a>
+        <a class="nav-link" data-nav="convert" href="convert.html">转换工作台</a>
+        <a class="nav-link" data-nav="library" href="library.html">文档库</a>
+        <a class="nav-link" data-nav="categories" href="categories.html">分类管理</a>
+        <a class="nav-link" data-nav="guide" href="guide.html">使用指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="library.html">文档库</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">CONVERT STUDIO</p>
+          <h1 class="page-title">转换工作台</h1>
+          <p class="page-sub">上传素材，识别文字，校对后保存为可编辑文档。所有内容只保存在本机浏览器。</p>
+        </div>
+        <div class="page-head-actions">
+          <button class="btn btn-ghost btn-sm" id="btnSample" type="button">载入示例</button>
+          <button class="btn btn-ghost btn-sm" id="btnSettings" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+            </svg>
+            模型设置
+          </button>
+        </div>
+      </div>
+
+      <!-- 01 上传 -->
+      <section class="card upload-card" id="uploadCard">
+        <div class="card-head">
+          <div class="step-badge">01</div>
+          <div>
+            <h2>上传素材</h2>
+            <p>支持 JPG / PNG / WebP 图片与 PDF，可拖拽、点击选择，也可以直接粘贴截图。</p>
+          </div>
+          <span class="upload-count" id="uploadCount">0 个文件</span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传图片或 PDF 文件">
+          <input type="file" id="fileInput" accept="image/*,application/pdf" multiple hidden>
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M17 8l-5-5-5 5"/>
+            <path d="M12 3v12"/>
+          </svg>
+          <p class="dz-title">把图片或 PDF 拖到这里</p>
+          <p class="dz-sub">或 <span class="link">点击选择文件</span> · 也可以直接 Ctrl+V 粘贴截图</p>
+          <p class="dz-hint">单张图片不超过 15MB，一次最多 10 个文件；扫描版 PDF 请先导出为图片。</p>
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+      </section>
+
+      <!-- 02 编辑 -->
+      <section class="card editor-card" id="editorCard">
+        <div class="card-head">
+          <div class="step-badge">02</div>
+          <div>
+            <h2>校对与编辑</h2>
+            <p>识别结果会填入下方编辑器，可逐块调整类型与内容，右侧实时预览。</p>
+          </div>
+          <div class="editor-tools">
+            <button class="btn btn-soft btn-sm" id="btnOcrAll" type="button">识别全部图片</button>
+          </div>
+        </div>
+
+        <div class="doc-fields">
+          <div class="field">
+            <label class="label" for="docTitle">文档标题 <span class="req">*</span></label>
+            <input class="input" id="docTitle" maxlength="50" placeholder="例如：高等数学 · 第 3 章 定积分" autocomplete="off">
+            <p class="hint" id="titleHint">2–50 个字符，保存前会自动查重</p>
+          </div>
+
+          <div class="meta-grid">
+            <div class="field">
+              <label class="label" for="categorySelect">归入分类 <span class="req">*</span></label>
+              <select class="select" id="categorySelect"></select>
+              <p class="hint" id="categoryHint">按课程、主题或项目归档</p>
+            </div>
+            <div class="field">
+              <label class="label" for="tagInput">标签 <span class="opt">可选，最多 5 个</span></label>
+              <div class="tag-field" id="tagField">
+                <div class="tag-chips" id="tagChips"></div>
+                <input class="tag-input" id="tagInput" maxlength="12" placeholder="输入后按回车添加" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="new-category" id="newCategory" hidden>
+            <div class="field">
+              <label class="label" for="newCatName">新分类名称</label>
+              <input class="input" id="newCatName" maxlength="12" placeholder="例如：线性代数">
+            </div>
+            <div class="field">
+              <label class="label" for="newCatType">类型</label>
+              <select class="select" id="newCatType">
+                <option value="course">课程</option>
+                <option value="topic">主题</option>
+                <option value="project">项目</option>
+                <option value="custom">自定义</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnAddCategory" type="button">添加</button>
+            <button class="btn btn-ghost btn-sm" id="btnCancelCategory" type="button">取消</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <div class="editor-pane">
+            <div class="block-toolbar" aria-label="添加文本块">
+              <button type="button" data-add="h1">＋ 标题</button>
+              <button type="button" data-add="h2">＋ 小标题</button>
+              <button type="button" data-add="p">＋ 正文</button>
+              <button type="button" data-add="bullet">＋ 要点</button>
+              <button type="button" data-add="quote">＋ 引用</button>
+            </div>
+            <div class="block-list" id="blockList"></div>
+            <button class="add-block-btn" id="btnAddBlock" type="button">＋ 添加一段正文</button>
+          </div>
+
+          <div class="preview-pane">
+            <div class="preview-head">
+              <span>实时预览</span>
+              <span id="wordCount">0 字</span>
+            </div>
+            <article class="preview-paper" id="previewPaper"></article>
+          </div>
+        </div>
+
+        <div class="editor-foot">
+          <p class="autosave-hint" id="draftHint">草稿会自动保存在本机浏览器</p>
+          <div class="foot-actions">
+            <button class="btn btn-ghost" id="btnClear" type="button">清空</button>
+            <button class="btn btn-ghost" id="btnExport" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
+              </svg>
+              导出 Word
+            </button>
+            <button class="btn btn-primary" id="btnSave" type="button">保存到文档库</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> 纸间 · Web 前端开发课程作品</span>
+      <span>原生 HTML / CSS / JavaScript · 无第三方插件</span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/docx.js"></script>
+  <script src="js/pdf-text.js"></script>
+  <script src="js/llm.js"></script>
+  <script src="js/convert.js"></script>
+</body>
+</html>

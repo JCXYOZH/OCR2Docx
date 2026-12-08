@@ -1,0 +1,209 @@
+/* =========================================================
+   guide.css — 使用指南
+   ========================================================= */
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.guide-toc {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+.guide-toc a {
+  padding: 5px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  transition: color .15s;
+}
+
+.guide-toc a:hover { color: var(--accent); }
+
+.guide-content { max-width: 800px; min-width: 0; }
+
+.guide-content h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  scroll-margin-top: 92px;
+}
+
+.guide-content h2:first-child { margin-top: 0; }
+
+.guide-content h3 {
+  font-size: 16.5px;
+  margin: 24px 0 8px;
+}
+
+.guide-content p {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.guide-content ul,
+.guide-content ol {
+  padding-left: 22px;
+  margin-bottom: 14px;
+}
+
+.guide-content li {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
+.guide-content code {
+  font-family: var(--font-mono);
+  font-size: .9em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--accent-dark);
+}
+
+.guide-content pre {
+  position: relative;
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  background: #211d17;
+  color: #ede4d3;
+  border-radius: 12px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.guide-content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  padding: 4px 9px;
+  border: 1px solid #4a4136;
+  border-radius: 6px;
+  background: #2c261e;
+  color: #cfc3b0;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .15s;
+}
+
+.copy-btn:hover { background: #3a3228; color: #fff; }
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--accent-soft);
+  font-size: 13px;
+  line-height: 1.85;
+  color: #6b3a32;
+}
+
+.callout.jade {
+  border-left-color: var(--jade);
+  background: var(--jade-soft);
+  color: #28564a;
+}
+
+.guide-content details {
+  margin-bottom: 9px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.guide-content summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-content details p,
+.guide-content details ul { margin: 10px 0 0; }
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.guide-step {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.guide-step b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.guide-step span { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 8px;
+  font-size: 13px;
+}
+
+.guide-table th,
+.guide-table td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.75;
+}
+
+.guide-table th {
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.guide-table code { font-size: .88em; }
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 900px) {
+  .guide-layout { grid-template-columns: 1fr; gap: 20px; }
+  .guide-toc { display: none; }
+  .guide-steps { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .guide-content h2 { font-size: 24px; margin-top: 32px; }
+  .guide-content pre { font-size: 11px; padding: 13px 14px; }
+}

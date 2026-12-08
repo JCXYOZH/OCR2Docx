@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="纸间使用指南：如何运行项目、连接本地 llama-server、整理笔记并导出 Word。">
+  <title>使用指南 · 纸间</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body data-page="guide">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav-brand" href="index.html" aria-label="纸间首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 3.5h11.5L26 10v18.5H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M19.5 3.5V10H26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 16h9M12 20.5h9M12 25h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+          <circle cx="12.2" cy="10.8" r="2.3" fill="#b23a2e"/>
+        </svg>
+        <span class="brand-name">纸间</span>
+        <span class="brand-tag">NOTE</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a class="nav-link" data-nav="home" href="index.html">首页</a>
+        <a class="nav-link" data-nav="convert" href="convert.html">转换工作台</a>
+        <a class="nav-link" data-nav="library" href="library.html">文档库</a>
+        <a class="nav-link" data-nav="categories" href="categories.html">分类管理</a>
+        <a class="nav-link" data-nav="guide" href="guide.html">使用指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="convert.html">新建文档</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">GUIDE</p>
+          <h1 class="page-title">使用指南</h1>
+          <p class="page-sub">从打开页面到导出第一篇 Word，只需要几分钟。</p>
+        </div>
+      </div>
+
+      <div class="guide-layout">
+        <nav class="guide-toc" aria-label="指南目录">
+          <a href="#start">快速开始</a>
+          <a href="#flow">整理流程</a>
+          <a href="#model">连接本地模型</a>
+          <a href="#features">功能说明</a>
+          <a href="#data">数据与隐私</a>
+          <a href="#faq">常见问题</a>
+          <a href="#tech">技术实现</a>
+        </nav>
+
+        <div class="guide-content">
+          <h2 id="start">快速开始</h2>
+          <p>
+            纸间是一个纯静态网站，不需要安装 Node.js、数据库或任何构建工具。用浏览器直接打开
+            <code>index.html</code> 即可使用；本地推荐在 VS Code 中安装 Live Server 插件，右键
+            <code>index.html</code> 选择「Open with Live Server」，通过本地 HTTP 服务访问。
+          </p>
+          <ul>
+            <li>推荐浏览器：Chrome、Edge、Firefox 的较新版本。</li>
+            <li>所有数据保存在浏览器的 localStorage 中，不同浏览器、不同端口之间的数据互不相通。</li>
+            <li>如果页面出现跨域提示，请通过 Live Server 以 <code>http://localhost</code> 打开，而不是 <code>file://</code>。</li>
+          </ul>
+
+          <h2 id="flow">整理流程</h2>
+          <div class="guide-steps">
+            <div class="guide-step"><b>01</b><span>上传图片、PDF 或扫描件，确认素材清单。</span></div>
+            <div class="guide-step"><b>02</b><span>识别文字或提取 PDF 文字层，在编辑器中校对。</span></div>
+            <div class="guide-step"><b>03</b><span>填写标题、分类和标签，保存或导出 Word。</span></div>
+          </div>
+          <p>
+            图片可以逐张识别，也可以点击「识别全部图片」批量处理；PDF 会在上传后自动尝试提取文字层。
+            识别结果以文本块的形式追加到编辑器末尾，每一块都可以切换类型、上移、下移或删除。
+          </p>
+
+          <h2 id="model">连接本地模型</h2>
+          <p>
+            图片识别与智能归类通过本机的 llama-server 完成，使用 OpenAI 兼容接口。先双击启动脚本，
+            等待服务在 <code>65535</code> 端口就绪：
+          </p>
+          <pre><button class="copy-btn" type="button">复制</button><code>@echo off
+chcp 65001 &gt;nul
+title Qwen3.6-35B-A3B @ llama-server (port 65535)
+
+cd /d D:\Tools\llama
+
+set MODEL=D:\Tools\llama\models\Qwen3.6-35B-A3B-UD-Q4_K_M.gguf
+set PORT=65535
+set APIKEY=sk-********
+
+llama-server.exe ^
+  -m "%MODEL%" ^
+  --host 0.0.0.0 ^
+  --port %PORT% ^
+  --api-key "%APIKEY%" ^
+  -ngl 99 ^
+  --cpu-moe ^
+  -c 32768 ^
+  -b 512 ^
+  -ub 128 ^
+  -t 12 ^
+  --cache-type-k q4_0 ^
+  --cache-type-v q4_0 ^
+  --flash-attn on ^
+  --no-mmap ^
+  --mlock ^
+  --jinja</code></pre>
+
+          <p>服务启动后，在「转换工作台」右上角打开「模型设置」，填写三项信息：</p>
+          <ol>
+            <li><strong>服务地址</strong>：<code>http://localhost:65535</code></li>
+            <li><strong>API Key</strong>：启动脚本中 <code>--api-key</code> 设置的值</li>
+            <li><strong>模型名称</strong>：<code>Qwen3.6-35B-A3B</code>（可填写模型文件名）</li>
+          </ol>
+          <p>
+            点击「测试连接」，状态提示显示模型列表即表示连接成功。设置只保存在当前浏览器，
+            不会写入项目源码，也不会上传到任何服务器。
+          </p>
+          <div class="callout">
+            <strong>关于图片识别：</strong>图片 OCR 需要模型具备视觉输入能力（多模态模型）。如果当前模型只支持文本，
+            识别时会提示「当前模型不支持图片识别」，此时可以改用手动录入，再使用「智能归类」整理标题、分类和摘要。
+            若要启用视觉能力，需要在 llama-server 启动参数中追加 <code>--mmproj</code> 并指向对应的视觉编码器文件。
+          </div>
+
+          <h2 id="features">功能说明</h2>
+          <h3>图片识别</h3>
+          <p>
+            上传 JPG、PNG、WebP 图片后，图片会自动压缩到最长边 1600 像素，再以 Base64 数据发给本地模型。
+            识别结果按 Markdown 结构解析为标题、正文、要点和引用，追加到编辑器中。
+          </p>
+          <h3>PDF 文字提取</h3>
+          <p>
+            上传 PDF 后会解析文件中的文字层，适合电子版讲义、论文和网页打印稿。扫描版 PDF 没有文字层，
+            页面会提示「无文字层」，此时可以把 PDF 页面导出为图片后再上传，或直接手动录入。
+          </p>
+          <h3>编辑与校对</h3>
+          <p>
+            编辑器由若干文本块组成，支持标题、小标题、次标题、正文、要点和引用六种类型。
+            每块都可以上移、下移、删除；右侧预览会实时更新，字数统计同步刷新。
+          </p>
+          <h3>导出 Word</h3>
+          <p>
+            点击「导出 Word」会生成标准 <code>.docx</code> 文件，包含标题、分类、标签、导出时间和正文排版。
+            文件可以在 Word、WPS 中继续编辑，不依赖任何第三方 JavaScript 库。
+          </p>
+          <h3>分类与归档</h3>
+          <p>
+            文档按分类保存，分类类型包括课程、主题、项目和自定义。文档库支持关键词搜索、按类型筛选、
+            按分类筛选和四种排序方式；分类管理页可以新建、重命名和删除空分类。
+          </p>
+          <h3>智能归类</h3>
+          <p>
+            在文档详情页点击「智能归类」，本地模型会阅读正文并推荐标题、分类、标签和摘要。
+            以弹窗形式展示，确认后才会写入文档，不自动修改内容。
+          </p>
+
+          <h2 id="data">数据与隐私</h2>
+          <p>
+            文档、分类、草稿和模型设置都保存在当前浏览器的 localStorage 中，键名以 <code>zj_</code> 开头。
+            页面不会把笔记内容发送到配置模型之外的任何地址。
+          </p>
+          <ul>
+            <li>清理浏览器数据、更换浏览器或更换端口，都会导致本地记录不可见。</li>
+            <li>重要笔记请及时导出 Word 备份，或定期复制 localStorage 数据。</li>
+            <li>草稿会在输入时自动保存，保存到文档库后自动清除。</li>
+          </ul>
+
+          <h2 id="faq">常见问题</h2>
+          <details>
+            <summary>识别结果不准确怎么办？</summary>
+            <p>先确认图片清晰、光线均匀、文字没有被裁切。识别结果只是初稿，可以在编辑器中逐块校对；也可以在模型设置中更换识别能力更强的视觉模型。</p>
+          </details>
+          <details>
+            <summary>PDF 上传后提示没有文字层？</summary>
+            <p>这是扫描版 PDF，页面内容是图片。请把 PDF 页面导出为 JPG 或 PNG 后上传，或直接手动录入文字。</p>
+          </details>
+          <details>
+            <summary>为什么导出的 Word 里没有图片？</summary>
+            <p>当前版本专注于文字整理，导出的文档只包含标题、分类、标签、摘要和正文，不嵌入原始图片，以保证文件轻量、便于继续编辑。</p>
+          </details>
+          <details>
+            <summary>换一台电脑数据还在吗？</summary>
+            <p>不在。localStorage 属于当前浏览器和当前站点，不会跟随项目源码移动。需要迁移时，请在原浏览器导出 Word，或手动复制 localStorage 中的 <code>zj_docs_v1</code> 数据。</p>
+          </details>
+          <details>
+            <summary>手机上可以使用吗？</summary>
+            <p>可以。页面做了响应式适配，手机浏览器可以完成上传、编辑和导出。但整理长笔记、校对大段文字更推荐使用电脑端。</p>
+          </details>
+
+          <h2 id="tech">技术实现</h2>
+          <p>
+            整个项目只使用 HTML5、CSS3 和原生 JavaScript，没有引入 Vue、React，也没有引入任何第三方插件或图标库。
+            页面结构、样式和脚本 <code>html</code>、<code>css</code>、<code>js</code> 分开存放。
+          </p>
+          <h3>Word 导出</h3>
+          <p>
+            <code>.docx</code> 本质是一个 ZIP 压缩包，里面是若干 XML 文件。项目手写了 CRC32 校验、ZIP 本地文件头、
+            中央目录和结束结构，再生成 <code>document.xml</code>、<code>styles.xml</code> 等 OOXML 部件，
+            因此不需要任何压缩或文档库。
+          </p>
+          <h3>PDF 文字层提取</h3>
+          <p>
+            使用浏览器原生 <code>DecompressionStream</code> 解压 PDF 中的 FlateDecode 流，解析
+            <code>Tj</code>、<code>TJ</code>、<code>Td</code>、<code>Tm</code> 等文字操作符，
+            并通过 ToUnicode CMap 把字体编码映射回 Unicode 字符。整个过程在浏览器内存中完成。
+          </p>
+          <h3>本地模型调用</h3>
+          <p>
+            通过 <code>fetch</code> 调用 llama-server 的 <code>/v1/chat/completions</code> 接口，
+            请求结构与 OpenAI API 一致。图片以 Base64 Data URL 放入 <code>image_url</code> 字段，
+            文本类请求使用普通的消息数组。
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> 纸间 · Web 前端开发课程作品</span>
+      <span>原生 HTML / CSS / JavaScript · 无第三方插件</span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</body>
+</html>
